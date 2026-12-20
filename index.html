@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ترميز — Base64 وURL وHTML · Eng Amer Karim · AK125</title>
+<meta name="description" content="ترميز: أداة تحويل نصوص من Eng Amer Karim (AK125). Base64 بمعالجة UTF-8 صح للعربي، URL encode وdecode، HTML escape، وتحويل النص لبايتات Hex.">
+<meta name="author" content="Eng Amer Karim">
+<meta name="theme-color" content="#f4f6fb">
+<meta property="og:title" content="ترميز — Base64 وURL وHTML · Eng Amer Karim · AK125">
+<meta property="og:description" content="حوّل النص لأي صيغة، وارجعه زي ما كان.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23101a2c'/%3E%3Ctext x='50' y='68' font-size='44' text-anchor='middle' fill='%237dd3fc' font-family='monospace'%3E%3C/%3E%3C/text%3E%3C/svg%3E">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Eng Amer Karim",
+  "identifier": "AK125",
+  "url": "https://eng-amer-karim.vercel.app/",
+  "jobTitle": "Engineer",
+  "sameAs": [
+    "https://github.com/amerkarimhm",
+    "https://www.youtube.com/@Elfolazy",
+    "https://www.instagram.com/amer_karim181",
+    "https://cv-amer.vercel.app/"
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "ترميز — Base64 وURL وHTML",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Any",
+  "inLanguage": "ar",
+  "author": { "@type": "Person", "name": "Eng Amer Karim", "identifier": "AK125" },
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EGP" }
+}
+</script>
+<style>
+*{box-sizing:border-box}
+:root{
+  --bg:#f4f6fb; --card:#ffffff; --ink:#101a2c; --ink2:#26334a;
+  --muted:#66738c; --line:#dfe5f1; --blue:#1d4ed8; --sky:#0284c7;
+  --amber:#d97706; --green:#15803d; --rose:#be123c;
+  --mono:"Consolas","SF Mono",ui-monospace,monospace;
+  --r:16px;
+}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(900px 520px at 92% -10%,#e6ecfb 0%,var(--bg) 60%) fixed;color:var(--ink);
+  line-height:1.75;-webkit-font-smoothing:antialiased;
+  font-family:"Segoe UI",Tahoma,system-ui,-apple-system,"Noto Kufi Arabic",sans-serif}
+h1,h2,h3{margin:0 0 .5em;line-height:1.26;font-weight:800;letter-spacing:-.4px}
+p{margin:0 0 1em}
+a{color:var(--blue);text-decoration:none;border-bottom:2px solid rgba(29,78,216,.22)}
+a:hover{color:var(--amber);border-bottom-color:var(--amber)}
+.wraptz{width:min(1060px,92vw);margin-inline:auto}
+.skip{position:absolute;inset-inline-start:-999px;top:8px;background:var(--blue);color:#fff;padding:8px 14px;border-radius:10px;z-index:99}
+.skip:focus{inset-inline-start:12px}
+
+header.site{position:sticky;top:0;z-index:40;background:rgba(244,246,251,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.topbar{display:flex;align-items:center;gap:14px;min-height:64px;flex-wrap:wrap;padding:8px 0}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:15.5px;color:var(--ink);border:0;white-space:nowrap}
+.brand .mark{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;
+  background:linear-gradient(135deg,#1d4ed8,#0ea5e9);color:#fff;font-family:var(--mono);font-size:16px;
+  box-shadow:0 6px 16px rgba(29,78,216,.28)}
+.brand small{display:block;font-size:11px;color:var(--muted);font-weight:700;letter-spacing:.3px}
+nav.mainnav{display:flex;gap:4px;margin-inline-start:auto;flex-wrap:wrap}
+nav.mainnav a{font-size:13.5px;color:var(--muted);padding:7px 11px;border-radius:9px;border:0;font-weight:700}
+nav.mainnav a:hover{background:#e8eefb;color:var(--ink)}
+.sndbtn{background:#fff;border:1px solid var(--line);color:var(--ink2);font:inherit;font-size:12.5px;font-weight:800;
+  padding:7px 12px;border-radius:10px;cursor:pointer}
+.sndbtn[aria-pressed="true"]{background:#eaf1ff;border-color:#bfd3fb;color:var(--blue)}
+
+.hero{padding:44px 0 16px;display:grid;grid-template-columns:1.12fr .88fr;gap:26px;align-items:center}
+.hero h1{font-size:clamp(30px,4.6vw,48px)}
+.hero h1 span{color:var(--blue)}
+.hero .lead{font-size:clamp(15px,1.7vw,17.5px);color:var(--muted);max-width:50ch;margin-bottom:18px}
+.cta{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;font:inherit;font-weight:900;font-size:14.5px;padding:12px 20px;
+  border-radius:12px;border:1px solid transparent;cursor:pointer;background:var(--blue);color:#fff;
+  box-shadow:0 10px 24px rgba(29,78,216,.22)}
+.btn:hover{background:#1a43b8;transform:translateY(-1px)}
+.btn.ghost{background:#fff;color:var(--ink2);border-color:var(--line);box-shadow:none}
+.btn.ghost:hover{background:#eef3ff;color:var(--blue)}
+.btn.sm{padding:8px 14px;font-size:13px;border-radius:10px;box-shadow:none}
+
+.scene{position:relative;background:#101a2c;border-radius:22px;padding:16px;overflow:hidden;
+  box-shadow:0 24px 54px -30px rgba(16,26,44,.7)}
+.scene:before{content:"";position:absolute;inset:0;background:radial-gradient(320px 180px at 30% 120%,rgba(14,165,233,.24),transparent 70%)}
+.scene svg{display:block;width:100%;height:auto;position:relative}
+.scene .cap{position:relative;text-align:center;font-size:11.5px;font-weight:800;color:#8fa3c4;margin-top:2px}
+.tz-tok{animation:tzFade 2.8s ease-in-out infinite alternate}
+.tz-tok:nth-child(2){animation-delay:.3s}
+.tz-tok:nth-child(3){animation-delay:.6s}
+.tz-tok:nth-child(4){animation-delay:.9s}
+.tz-tok:nth-child(5){animation-delay:1.2s}
+@keyframes tzFade{from{opacity:.45}to{opacity:1}}
+.tz-flow{stroke-dasharray:5 7;animation:tzFlow 6s linear infinite}
+@keyframes tzFlow{to{stroke-dashoffset:-120}}
+
+section{padding:28px 0}
+.sec-head{display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.sec-head h2{font-size:clamp(21px,2.6vw,28px);margin:0}
+.sec-head p{color:var(--muted);margin:0;font-size:14.5px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;
+  box-shadow:0 18px 44px -36px rgba(16,26,44,.5)}
+
+.tz-cols{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fld{display:flex;flex-direction:column;gap:5px}
+.fld label{font-size:11.5px;color:var(--muted);font-weight:900}
+textarea,.fld textarea{width:100%;min-height:104px;resize:vertical;font:inherit;font-family:var(--mono);font-size:13.5px;
+  line-height:1.6;padding:11px 12px;border:1px solid var(--line);border-radius:11px;background:#fbfcff;color:var(--ink);
+  direction:ltr;text-align:left;unicode-bidi:isolate}
+textarea:focus{outline:2px solid rgba(29,78,216,.28);border-color:#a9c2f7}
+textarea[readonly]{background:#f4f7ff}
+.tz-acts{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.tz-acts .spacer{margin-inline-start:auto}
+.mini{font:inherit;font-size:12.5px;font-weight:900;padding:8px 13px;border-radius:9px;border:1px solid var(--line);
+  background:#fff;color:var(--ink2);cursor:pointer}
+.mini:hover{background:#eef3ff;color:var(--blue);border-color:#bfd3fb}
+.mini.on{background:#eaf1ff;border-color:#bfd3fb;color:var(--blue)}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px;font-size:12px;font-weight:800;color:var(--muted)}
+.stats b{font-family:var(--mono);color:var(--ink)}
+.err{margin-top:10px;font-size:13px;font-weight:800;color:var(--rose);background:#fdf0f3;border:1px solid #f3c2ce;
+  border-radius:10px;padding:9px 12px;display:none}
+.err.show{display:block}
+.ok{margin-top:10px;font-size:12.5px;font-weight:800;color:var(--green);display:none}
+.ok.show{display:block}
+.note{font-size:12.5px;color:var(--muted);margin-top:10px}
+.chk{display:flex;gap:6px;align-items:center;font-size:12.5px;font-weight:800;color:var(--muted);cursor:pointer}
+.chk input{width:16px;height:16px;accent-color:var(--blue)}
+
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.card2{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:16px 18px}
+.card2 h3{font-size:16px;margin-bottom:6px}
+.card2 p,.card2 li{font-size:13.8px;color:var(--muted)}
+.card2 ul{margin:0;padding-inline-start:20px}
+.ak{font-family:var(--mono);font-weight:900;color:var(--blue)}
+
+footer.site{border-top:1px solid var(--line);margin-top:24px;padding:22px 0 30px;background:rgba(255,255,255,.65)}
+footer.site .frow{display:flex;gap:14px;justify-content:space-between;align-items:flex-start;flex-wrap:wrap}
+footer.site .fbrand{font-weight:900;font-size:14.5px;color:var(--ink)}
+footer.site .fmeta{font-size:12.5px;color:var(--muted)}
+footer.site nav{display:flex;gap:12px;flex-wrap:wrap}
+footer.site nav a{font-size:13px;font-weight:800;border:0;color:var(--muted)}
+footer.site nav a:hover{color:var(--blue)}
+
+@media (max-width:860px){
+  .hero{grid-template-columns:1fr;padding-top:26px}
+  .scene{order:-1}
+  .tz-cols{grid-template-columns:1fr}
+  .grid2{grid-template-columns:1fr}
+  nav.mainnav a{padding:6px 8px;font-size:12.5px}
+}
+@media (prefers-reduced-motion:reduce){
+  .tz-tok,.tz-flow{animation:none}
+}
+</style>
+</head>
+<body id="top">
+<a class="skip" href="#base64">تخطَّ إلى الأداة</a>
+
+<header class="site">
+  <div class="wraptz topbar">
+    <a class="brand" href="#top">
+      <span class="mark">&lt;/&gt;</span>
+      <span>Eng Amer Karim<span><small>AK125 · ترميز</small></span></span>
+    </a>
+    <nav class="mainnav">
+      <a href="#base64">Base64</a>
+      <a href="#url">URL</a>
+      <a href="#html">HTML</a>
+      <a href="#hex">Hex</a>
+      <a href="#about">عن المشروع</a>
+    </nav>
+    <button class="sndbtn" id="sndBtn" aria-pressed="false" title="تشغيل أو كتم الصوت">🔇 الصوت</button>
+  </div>
+</header>
+
+<main>
+<section class="hero wraptz" aria-labelledby="heroh">
+  <div>
+    <h1 id="heroh">النص <span>بأي صيغة</span></h1>
+    <p class="lead">حوّل نصك لـ Base64 أو URL أو HTML entities أو بايتات Hex، وارجعه زي ما كان بالظبط. العربي بيتعالج UTF-8 صح، وفك الترميز بيرفض النص الغلط بدل ما يطلّع نتيجة مكسّرة.</p>
+    <div class="cta">
+      <a class="btn" href="#base64">ابدأ بالتحويل</a>
+      <button class="btn ghost" id="swapDemo" type="button">جرّب مثال عربي</button>
+    </div>
+  </div>
+  <div class="scene" aria-hidden="true">
+    <svg viewBox="0 0 300 200" role="presentation">
+      <rect x="24" y="26" width="110" height="34" rx="9" fill="#1e293b" stroke="#334155"/>
+      <text class="tz-tok" x="34" y="48" font-size="12" fill="#7dd3fc" font-family="monospace">مرحبا</text>
+      <rect x="166" y="26" width="110" height="34" rx="9" fill="#1e293b" stroke="#334155"/>
+      <text class="tz-tok" x="174" y="48" font-size="9.5" fill="#a7f3d0" font-family="monospace">2YXYsdit2KjYpw==</text>
+      <path class="tz-flow" d="M138 43 H162" stroke="#38bdf8" stroke-width="2"/>
+      <rect x="24" y="86" width="252" height="30" rx="9" fill="#0f172a" stroke="#334155"/>
+      <text class="tz-tok" x="34" y="106" font-size="11" fill="#fcd34d" font-family="monospace">%D9%85%D8%B1%D8%AD%D8%A8%D8%A7</text>
+      <rect x="24" y="134" width="252" height="30" rx="9" fill="#0f172a" stroke="#334155"/>
+      <text class="tz-tok" x="34" y="154" font-size="11" fill="#f9a8d4" font-family="monospace">d9 85 d8 b1 d8 ad d8 a8 d8 a7</text>
+      <text x="150" y="186" font-size="10" text-anchor="middle" fill="#8fa3c4" font-family="monospace">نفس النص، أربع صيغ</text>
+    </svg>
+    <div class="cap">من النص للصيغة، وبالعكس</div>
+  </div>
+</section>
+
+<section id="base64" class="wraptz" aria-labelledby="b64h">
+  <div class="sec-head">
+    <h2 id="b64h">Base64</h2>
+    <p>العربي بيتحوّل UTF-8 الأول، فالناتج مطابق لأي أداة تانية.</p>
+  </div>
+  <div class="panel">
+    <div class="tz-cols">
+      <div class="fld"><label for="b64In">النص الأصلي</label><textarea id="b64In" spellcheck="false" placeholder="اكتب هنا">Amer</textarea></div>
+      <div class="fld"><label for="b64Out">Base64</label><textarea id="b64Out" spellcheck="false" readonly></textarea></div>
+    </div>
+    <div class="tz-acts">
+      <button class="mini" id="b64Enc" type="button">ترميز ←</button>
+      <button class="mini" id="b64Dec" type="button">→ فك الترميز</button>
+      <button class="mini" id="b64Copy" type="button">انسخ الناتج</button>
+      <button class="mini spacer" id="b64Clear" type="button">فضّي</button>
+    </div>
+    <div class="stats" id="b64Stats"></div>
+    <div class="err" id="b64Err"></div>
+  </div>
+</section>
+
+<section id="url" class="wraptz" aria-labelledby="urlh">
+  <div class="sec-head">
+    <h2 id="urlh">URL</h2>
+    <p>ترميز آمن للروابط: كل حرف مش مسموح بيتحوّل لـ %XX.</p>
+  </div>
+  <div class="panel">
+    <div class="tz-cols">
+      <div class="fld"><label for="urlIn">النص</label><textarea id="urlIn" spellcheck="false">a b&amp;c=د</textarea></div>
+      <div class="fld"><label for="urlOut">الناتج</label><textarea id="urlOut" spellcheck="false" readonly></textarea></div>
+    </div>
+    <div class="tz-acts">
+      <button class="mini" id="urlEnc" type="button">ترميز ←</button>
+      <button class="mini" id="urlDec" type="button">→ فك الترميز</button>
+      <button class="mini" id="urlCopy" type="button">انسخ الناتج</button>
+      <label class="chk spacer"><input type="checkbox" id="urlForm"> استخدم + بدل المسافة (صيغة الفورم)</label>
+    </div>
+    <div class="err" id="urlErr"></div>
+  </div>
+</section>
+
+<section id="html" class="wraptz" aria-labelledby="htmlh">
+  <div class="sec-head">
+    <h2 id="htmlh">HTML</h2>
+    <p>اقفل الرموز اللي بتكسر الصفحة، أو رجّعها زي ما كانت.</p>
+  </div>
+  <div class="panel">
+    <div class="tz-cols">
+      <div class="fld"><label for="htmlIn">النص</label><textarea id="htmlIn" spellcheck="false">&lt;b&gt;"x"&amp;&lt;/b&gt;</textarea></div>
+      <div class="fld"><label for="htmlOut">الناتج</label><textarea id="htmlOut" spellcheck="false" readonly></textarea></div>
+    </div>
+    <div class="tz-acts">
+      <button class="mini" id="htmlEnc" type="button">اقفل الرموز ←</button>
+      <button class="mini" id="htmlDec" type="button">→ رجّعها</button>
+      <button class="mini" id="htmlCopy" type="button">انسخ الناتج</button>
+    </div>
+    <div class="err" id="htmlErr"></div>
+  </div>
+</section>
+
+<section id="hex" class="wraptz" aria-labelledby="hexh">
+  <div class="sec-head">
+    <h2 id="hexh">Hex</h2>
+    <p>بايتات النص بصيغة سادسة عشر، سطر واحد مفصول بمسافات.</p>
+  </div>
+  <div class="panel">
+    <div class="tz-cols">
+      <div class="fld"><label for="hexIn">النص</label><textarea id="hexIn" spellcheck="false">ABC</textarea></div>
+      <div class="fld"><label for="hexOut">Hex</label><textarea id="hexOut" spellcheck="false" readonly></textarea></div>
+    </div>
+    <div class="tz-acts">
+      <button class="mini" id="hexEnc" type="button">للـ Hex ←</button>
+      <button class="mini" id="hexDec" type="button">→ للنص</button>
+      <button class="mini" id="hexCopy" type="button">انسخ الناتج</button>
+    </div>
+    <div class="stats" id="hexStats"></div>
+    <div class="err" id="hexErr"></div>
+  </div>
+</section>
+
+<section id="about" class="wraptz" aria-labelledby="abouth">
+  <div class="sec-head">
+    <h2 id="abouth">عن المشروع</h2>
+  </div>
+  <div class="grid2">
+    <div class="card2">
+      <h3>إيه اللي جواه</h3>
+      <ul>
+        <li>Base64 في الاتجاهين مع UTF-8، فالعربي بيرجع زي ما كان بالظبط.</li>
+        <li>URL encode وdecode، مع خيار + بدل المسافة لصيغة الفورم.</li>
+        <li>HTML escape لخمسة رموز: &amp; &lt; &gt; " '</li>
+        <li>تحويل النص لبايتات Hex والعكس، مع عدد البايتات وعدد المحارف.</li>
+      </ul>
+    </div>
+    <div class="card2">
+      <h3>حاجات مفيدة تعرفها</h3>
+      <ul>
+        <li>فك الترميز بيفشل بوضوح لو النص مش Base64 صحيح أو البايتات مش UTF-8، مش بيرجّع نص مكسّر.</li>
+        <li>حرف عربي واحد = بايتين في UTF-8، فعدد البايتات أكبر من عدد الحروف.</li>
+        <li>كل الحساب في المتصفح، ومفيش أي نص بيتبعت لأي مكان.</li>
+        <li>اختصارات: <span class="ak">Enter</span> مع Ctrl أو Cmd ينفّذ التحويل، <span class="ak">M</span> يكتم الصوت.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site">
+  <div class="wraptz frow">
+    <div>
+      <div class="fbrand">Eng Amer Karim · <span class="ak">AK125</span></div>
+      <div class="fmeta">ترميز · Base64 وURL وHTML وHex · كل الحساب في المتصفح</div>
+    </div>
+    <nav>
+      <a href="#base64">Base64</a>
+      <a href="#url">URL</a>
+      <a href="#html">HTML</a>
+      <a href="#hex">Hex</a>
+      <a href="#top">فوق</a>
+    </nav>
+  </div>
+</footer>
+<script>
+(function(){
+  "use strict";
+  var KEY = "tarmeez.v1";
+  var state = { muted: true };
+
+  function bytesOf(str){ return new TextEncoder().encode(str); }
+
+  function b64encode(str){
+    var b = bytesOf(str), bin = "";
+    for (var i = 0; i < b.length; i++) bin += String.fromCharCode(b[i]);
+    return btoa(bin);
+  }
+  function b64decode(str){
+    var clean = String(str).replace(/\s+/g, "");
+    var bin = atob(clean);
+    var bytes = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return new TextDecoder("utf-8", { fatal: true }).decode(bytes);
+  }
+  function urlEncode(str, plus){
+    var out = encodeURIComponent(String(str));
+    if (plus) out = out.replace(/%20/g, "+");
+    return out;
+  }
+  function urlDecode(str, plus){
+    var s = String(str);
+    if (plus) s = s.replace(/\+/g, " ");
+    return decodeURIComponent(s);
+  }
+  function htmlEscape(str){
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+  function htmlUnescape(str){
+    return String(str)
+      .replace(/&lt;/g, "<")
+      .replace(/&gt;/g, ">")
+      .replace(/&quot;/g, '"')
+      .replace(/&#39;/g, "'")
+      .replace(/&apos;/g, "'")
+      .replace(/&nbsp;/g, " ")
+      .replace(/&amp;/g, "&");
+  }
+  function hexEncode(str){
+    var b = bytesOf(str), out = [];
+    for (var i = 0; i < b.length; i++){
+      var h = b[i].toString(16);
+      out.push(h.length < 2 ? "0" + h : h);
+    }
+    return out.join(" ");
+  }
+  function hexDecode(str){
+    var clean = String(str).replace(/[^0-9a-fA-F]/g, "");
+    if (clean.length % 2 !== 0) throw new Error("عدد خانات Hex فردي، لازم يكون زوجي");
+    var bytes = new Uint8Array(clean.length / 2);
+    for (var i = 0; i < bytes.length; i++) bytes[i] = parseInt(clean.substr(i * 2, 2), 16);
+    return new TextDecoder("utf-8", { fatal: true }).decode(bytes);
+  }
+
+  /* ---------- sound ---------- */
+  var actx = null;
+  function beep(freq, dur, type, vol){
+    if (state.muted) return;
+    try{
+      if (!actx) actx = new (window.AudioContext || window.webkitAudioContext)();
+      var o = actx.createOscillator(), g = actx.createGain();
+      o.type = type || "sine"; o.frequency.value = freq;
+      g.gain.value = vol == null ? 0.04 : vol;
+      o.connect(g); g.connect(actx.destination);
+      var t0 = actx.currentTime;
+      g.gain.setValueAtTime(g.gain.value, t0);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + (dur || 0.09));
+      o.start(t0); o.stop(t0 + (dur || 0.09));
+    }catch(e){}
+  }
+  var sndBtn = document.getElementById("sndBtn");
+  function paintSound(){
+    sndBtn.setAttribute("aria-pressed", state.muted ? "false" : "true");
+    sndBtn.textContent = state.muted ? "🔇 الصوت" : "🔊 الصوت";
+  }
+  sndBtn.addEventListener("click", function(){ state.muted = !state.muted; paintSound(); save(); beep(640, 0.09); });
+
+  function save(){
+    try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){}
+  }
+  function load(){
+    try{
+      var raw = localStorage.getItem(KEY);
+      if (!raw) return;
+      var d = JSON.parse(raw);
+      if (d && typeof d.muted === "boolean") state.muted = d.muted;
+    }catch(e){}
+  }
+
+  function $(id){ return document.getElementById(id); }
+  function showErr(id, msg){
+    var el = $(id);
+    el.textContent = msg;
+    el.className = msg ? "err show" : "err";
+  }
+  function copyText(text){
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){ beep(880, 0.07); }, function(){ beep(240, 0.08, "square"); });
+    } else {
+      var ta = document.createElement("textarea");
+      ta.value = text; document.body.appendChild(ta); ta.select();
+      try{ document.execCommand("copy"); }catch(e){}
+      document.body.removeChild(ta);
+      beep(880, 0.07);
+    }
+  }
+
+  /* ---------- base64 ---------- */
+  function paintB64Stats(){
+    var src = $("b64In").value, out = $("b64Out").value;
+    var bytes = bytesOf(src).length;
+    $("b64Stats").innerHTML = "محارف: <b>" + Array.from(src).length + "</b> · بايتات UTF-8: <b>" + bytes +
+      "</b> · طول Base64: <b>" + out.length + "</b>";
+  }
+  function doB64Encode(){
+    showErr("b64Err", "");
+    $("b64Out").value = b64encode($("b64In").value);
+    paintB64Stats(); beep(720, 0.07);
+  }
+  function doB64Decode(){
+    showErr("b64Err", "");
+    try{
+      $("b64In").value = b64decode($("b64Out").value || $("b64In").value);
+      paintB64Stats(); beep(560, 0.07);
+    }catch(e){
+      showErr("b64Err", "النص ده مش Base64 صحيح أو مش UTF-8: " + (e && e.message ? e.message : "خطأ"));
+      beep(220, 0.1, "square");
+    }
+  }
+  $("b64Enc").addEventListener("click", doB64Encode);
+  $("b64Dec").addEventListener("click", doB64Decode);
+  $("b64Copy").addEventListener("click", function(){ copyText($("b64Out").value); });
+  $("b64Clear").addEventListener("click", function(){
+    $("b64In").value = ""; $("b64Out").value = ""; showErr("b64Err", ""); paintB64Stats();
+  });
+  $("b64In").addEventListener("input", doB64Encode);
+
+  /* ---------- url ---------- */
+  $("urlEnc").addEventListener("click", function(){
+    showErr("urlErr", "");
+    $("urlOut").value = urlEncode($("urlIn").value, $("urlForm").checked);
+    beep(720, 0.07);
+  });
+  $("urlDec").addEventListener("click", function(){
+    showErr("urlErr", "");
+    try{
+      $("urlIn").value = urlDecode($("urlOut").value || $("urlIn").value, $("urlForm").checked);
+      beep(560, 0.07);
+    }catch(e){
+      showErr("urlErr", "فيه %XX ناقص أو غلط، مش قادر أفك الترميز: " + (e && e.message ? e.message : ""));
+      beep(220, 0.1, "square");
+    }
+  });
+  $("urlCopy").addEventListener("click", function(){ copyText($("urlOut").value); });
+  $("urlForm").addEventListener("change", function(){ $("urlEnc").click(); });
+
+  /* ---------- html ---------- */
+  $("htmlEnc").addEventListener("click", function(){
+    showErr("htmlErr", "");
+    $("htmlOut").value = htmlEscape($("htmlIn").value);
+    beep(720, 0.07);
+  });
+  $("htmlDec").addEventListener("click", function(){
+    showErr("htmlErr", "");
+    $("htmlIn").value = htmlUnescape($("htmlOut").value || $("htmlIn").value);
+    beep(560, 0.07);
+  });
+  $("htmlCopy").addEventListener("click", function(){ copyText($("htmlOut").value); });
+
+  /* ---------- hex ---------- */
+  function paintHexStats(){
+    var src = $("hexIn").value;
+    $("hexStats").innerHTML = "محارف: <b>" + Array.from(src).length + "</b> · بايتات: <b>" + bytesOf(src).length + "</b>";
+  }
+  $("hexEnc").addEventListener("click", function(){
+    showErr("hexErr", "");
+    $("hexOut").value = hexEncode($("hexIn").value);
+    paintHexStats(); beep(720, 0.07);
+  });
+  $("hexDec").addEventListener("click", function(){
+    showErr("hexErr", "");
+    try{
+      $("hexIn").value = hexDecode($("hexOut").value || $("hexIn").value);
+      paintHexStats(); beep(560, 0.07);
+    }catch(e){
+      showErr("hexErr", "Hex غير صالح: " + (e && e.message ? e.message : ""));
+      beep(220, 0.1, "square");
+    }
+  });
+  $("hexCopy").addEventListener("click", function(){ copyText($("hexOut").value); });
+  $("hexIn").addEventListener("input", paintHexStats);
+
+  /* ---------- demo ---------- */
+  $("swapDemo").addEventListener("click", function(){
+    $("b64In").value = "مرحبا";
+    doB64Encode();
+    $("urlIn").value = "a b&c=د";
+    $("urlEnc").click();
+    $("htmlIn").value = '<b>"x"&</b>';
+    $("htmlEnc").click();
+    $("hexIn").value = "ABC";
+    $("hexEnc").click();
+    beep(820, 0.1, "triangle");
+    document.getElementById("base64").scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+
+  /* ---------- keyboard ---------- */
+  document.addEventListener("keydown", function(e){
+    if ((e.ctrlKey || e.metaKey) && e.key === "Enter"){
+      var sec = document.activeElement && document.activeElement.closest ? document.activeElement.closest("section") : null;
+      if (!sec) return;
+      e.preventDefault();
+      var btn = sec.querySelector(".tz-acts .mini");
+      if (btn) btn.click();
+    }
+    var tag = (e.target && e.target.tagName || "").toLowerCase();
+    if (tag === "textarea" || tag === "input") return;
+    if (e.key === "m" || e.key === "M"){ sndBtn.click(); }
+  });
+
+  /* ---------- boot ---------- */
+  load();
+  paintSound();
+  doB64Encode();
+  $("urlEnc").click();
+  $("htmlEnc").click();
+  $("hexEnc").click();
+  paintHexStats();
+
+  window.__tarmeez = {
+    b64encode: b64encode,
+    b64decode: b64decode,
+    urlEncode: urlEncode,
+    urlDecode: urlDecode,
+    htmlEscape: htmlEscape,
+    htmlUnescape: htmlUnescape,
+    hexEncode: hexEncode,
+    hexDecode: hexDecode,
+    state: state,
+    version: "1.0"
+  };
+})();
+</script>
+</body>
+</html>
